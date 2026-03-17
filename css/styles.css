@@ -1,0 +1,137 @@
+@import url('../assets/fonts/fonts.css');
+
+/* Global Styles */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #547792;
+    background: radial-gradient(circle at top right,
+        rgba(26,50,99,0.9),
+        rgba(84,119,146,0.7),
+        rgba(250,185,91,0.5),
+        rgba(232,226,219,0.4));
+    color: #000;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header & Navigation */
+header {
+    background-color: #1A3263;
+    padding: 10px 20px;
+    border-bottom: 1px solid #547792;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #FAB95B;
+    font-weight: bold;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+nav a:hover, nav a.active { color: #fff; }
+
+nav a .nav-icon {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    flex-shrink: 0;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #FAB95B;
+    font-size: 1.6rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Main Layout */
+main {
+    flex: 1;
+    max-width: 1100px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+section { margin-bottom: 20px; }
+
+h1, h2, h3 {
+    font-family: 'Fira Code', monospace;
+    margin-top: 0;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.social-links a {
+    color: #FAB95B;
+    transition: color 0.2s, transform 0.2s;
+    display: inline-flex;
+}
+
+.social-links a:hover { color: #fff; transform: translateY(-2px); }
+
+.social-links svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 14px 12px;
+    background-color: #1A3263;
+    border-top: 1px solid rgba(250,185,91,0.5);
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+    .nav-toggle { display: block; }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+
+    nav ul.open { max-height: 400px; }
+}
